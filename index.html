@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico - Diseño e Implementación de Sitios Web Dinámicos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">🎓</div>
+            <h1>Trabajo de Diagnóstico</h1>
+            <p class="subtitle">Diseño e Implementación de Sitios Web Dinámicos | 7° Año</p>
+        </header>
+
+        <main>
+            <!-- Formulario de Registro de Usuario -->
+            <section class="card">
+                <h2>📝 Formulario de Registro</h2>
+                <p class="card-description">Completa el formulario con tus datos. Todos los campos son validados antes
+                    de enviar.</p>
+
+                <form id="registroForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                            <span class="error-message" id="nombreError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" placeholder="Ej: usuario@email.com" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edad">Edad *</label>
+                            <input type="number" id="edad" name="edad" placeholder="Ej: 18" min="16" max="99" required>
+                            <span class="error-message" id="edadError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 11-1234-5678">
+                            <span class="error-message" id="telefonoError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="curso">Curso / División *</label>
+                        <select id="curso" name="curso" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="7-1">7° 1°</option>
+                            <option value="7-2">7° 2°</option>
+                            <option value="7-3">7° 3°</option>
+                        </select>
+                        <span class="error-message" id="cursoError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experiencia">Experiencia en desarrollo web</label>
+                        <textarea id="experiencia" name="experiencia" rows="3"
+                            placeholder="Describe brevemente tu experiencia previa..."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terminos" name="terminos" required>
+                            <span class="checkmark"></span>
+                            Acepto los términos y condiciones *
+                        </label>
+                        <span class="error-message" id="terminosError"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">Enviar Formulario</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Sección de Usuarios (API REST Demo) -->
+            <section class="card">
+                <h2>👥 Lista de Usuarios (API REST)</h2>
+                <p class="card-description">Datos obtenidos desde el endpoint de la API REST.</p>
+
+                <div class="api-actions">
+                    <button id="cargarUsuarios" class="btn btn-primary">
+                        <span>🔄</span> Cargar Usuarios
+                    </button>
+                    <button id="agregarUsuario" class="btn btn-secondary">
+                        <span>➕</span> Agregar Usuario Demo
+                    </button>
+                </div>
+
+                <div id="usuariosContainer" class="usuarios-grid">
+                    <p class="empty-state">Hacé clic en "Cargar Usuarios" para ver los datos</p>
+                </div>
+            </section>
+
+            <!-- Información del Diagnóstico -->
+            <section class="card info-card">
+                <h2>📚 Sobre este Diagnóstico</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-icon">🎯</span>
+                        <div>
+                            <h3>Objetivo</h3>
+                            <p>Evaluar conocimientos previos en desarrollo web dinámico</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">💻</span>
+                        <div>
+                            <h3>Tecnologías</h3>
+                            <p>HTML5, CSS3, JavaScript, Node.js, API REST</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📊</span>
+                        <div>
+                            <h3>Evaluación</h3>
+                            <p>Comprensión, aplicación práctica y creatividad</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>TP1 - Diagnóstico | EEST N.º 1 "Eduardo Ader" - Vicente López | 2025</p>
+        </footer>
+    </div>
+
+    <!-- Toast para notificaciones -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
